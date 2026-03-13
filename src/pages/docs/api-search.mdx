@@ -1,0 +1,125 @@
+---
+title: "API: Search"
+description: "Global Search lets you find products, tokens, batches, and exports across your workspace"
+---
+
+## Overview
+
+<b class="tb">tie<i>back</i></b> Global Search provides instant, workspace-scoped lookup across all core object types. Search is available via the Spotlight command bar (⌘K / Ctrl+K) and programmatically via the `search_brand_objects_v2` RPC.
+
+Search is read-only and respects workspace-level access controls automatically.
+
+---
+
+## What You Can Search For
+
+| Category | What's Searched | Example Query |
+|----------|----------------|---------------|
+| **Products** | Product name (all languages), SKU, description, attribute values, GTIN | `Winter Gloves`, `GL4-123`, `steel grey` |
+| **Tokens** | Token serial number (prefix match, minimum 4 characters) | `13250d12` |
+| **Batches** | Batch ID (prefix match) | `dd8b80e5` |
+| **Exports** | Export ID or export group ID (exact UUID match) | `dd8b80e5-bb33-4c1a-...` |
+| **Resolver URLs** | Full GS1 Digital Link or resolver URL — parsed automatically | `https://brand.tieback.io/01/5060999100063/21/13250d12` |
+
+---
+
+## How Search Behaves
+
+### Product Search (Semantic)
+
+Product queries match across multiple fields simultaneously:
+
+- **Product name** — matches across all configured locales
+- **SKU** — partial match (e.g. `GL4` matches `GL4-123`)
+- **Description** — partial match on product description text
+- **Attribute values** — matches any product attribute value (e.g. `china`, `steel grey`)
+- **GTIN** — exact match on 8, 12, 13, or 14-digit identifiers
+
+Results display the product name as the primary label and SKU as the secondary label.
+
+### Identifier Lookup (Structural)
+
+Structured identifiers are routed to the appropriate object type:
+
+- **Token serial**: Prefix match (minimum 4 characters). Searching `13250d12` finds tokens whose serial starts with that value.
+- **Batch ID**: Prefix match on the batch identifier.
+- **Export ID**: Exact UUID match against export records.
+- **UUID**: Pasting a full UUID searches across products, batches, and exports simultaneously.
+
+### GS1 Digital Link / Resolver URL Parsing
+
+When you paste a GS1 Digital Link URL, the system extracts the relevant identifiers automatically:
+
+- If the URL contains a serial (`/21/<serial>`), the serial is extracted and used to find the matching token.
+- If the URL contains only a GTIN (`/01/<GTIN>`), the GTIN is extracted and used to find the matching product.
+
+**Example:**
+
+```
+Input:  https://acme.tieback.io/01/5060999100063/21/13250d12
+Result: Token matching serial "13250d12"
+```
+
+```
+Input:  https://acme.tieback.io/01/5060999100063
+Result: Product matching GTIN "5060999100063"
+```
+
+The resolver URL itself is not stored or searched as a string — only the extracted identifiers are used.
+
+### Query Routing
+
+The system automatically classifies your query and routes it to the appropriate search branches:
+
+| Input Pattern | What's Searched |
+|---------------|----------------|
+| Letters, spaces, hyphens only (e.g. `winter gloves`) | Products only |
+| Numeric (8, 12–14 digits) | Products (GTIN match) |
+| UUID format | Products, batches, exports |
+| Mixed alphanumeric (e.g. `GL4-123`, `13250d12`) | Products + tokens + batches |
+| GS1 Digital Link URL | Parsed into GTIN/serial, then routed |
+
+### Result Navigation
+
+- **Product** results navigate to the product detail page
+- **Token** results navigate to the token detail page
+- **Batch** results navigate to the batch detail page
+- **Export** results navigate to the exports view
+
+---
+
+## Response Shape
+
+```json
+{
+  "ok": true,
+  "items": [
+    {
+      "type": "product | token | batch | export",
+      "id": "uuid",
+      "primary_label": "text",
+      "secondary_label": "text | null",
+      "status": "text | null",
+      "route": "/products/{id}",
+      "created_at": "timestamptz"
+    }
+  ],
+  "has_more": true,
+  "next_cursor_created_at": "timestamptz | null",
+  "next_cursor_id": "uuid | null"
+}
+```
+
+Results are grouped by type in a fixed display order: **Products → Tokens → Batches → Exports**.
+
+---
+
+## Constraints
+
+| Rule | Value |
+|------|-------|
+| Minimum query length | 2 characters |
+| Token serial minimum | 4 characters |
+| Statement timeout | 1 second |
+| Pagination | Cursor-based |
+| Security | Workspace-scoped — only objects within your workspace are returned |
