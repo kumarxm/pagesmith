@@ -45,31 +45,26 @@
         </div>
       </div>
 
-      <div class="relative group" data-ps="src/components/home/Hero.astro:ecxgfa">
-        <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-[2rem] blur opacity-20 group-hover:opacity-30 transition duration-1000" data-ps="src/components/home/Hero.astro:ecxgf5"></div>
-        <div class="relative rounded-[2rem] overflow-hidden border border-white/10 bg-slate-900/50 backdrop-blur-3xl p-3 shadow-2xl" data-ps="src/components/home/Hero.astro:ecxgfc">
-          <img 
-            crossorigin="anonymous"
-            src="https://images.unsplash.com/photo-1684610527413-66eec7828690?auto=format&w=1200&q=80" 
-            srcset="https://images.unsplash.com/photo-1684610527413-66eec7828690?auto=format&w=320&q=80 320w, https://images.unsplash.com/photo-1684610527413-66eec7828690?auto=format&w=480&q=80 480w, https://images.unsplash.com/photo-1684610527413-66eec7828690?auto=format&w=640&q=80 640w, https://images.unsplash.com/photo-1684610527413-66eec7828690?auto=format&w=768&q=80 768w, https://images.unsplash.com/photo-1684610527413-66eec7828690?auto=format&w=1024&q=80 1024w, https://images.unsplash.com/photo-1684610527413-66eec7828690?auto=format&w=1280&q=80 1280w, https://images.unsplash.com/photo-1684610527413-66eec7828690?auto=format&w=1920&q=80 1920w"
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            alt="TieBack AI Network Visualization" 
-            class="w-full h-auto aspect-[4/3] object-cover rounded-[1.5rem]" data-ps="src/components/home/Hero.astro:gfvoz0" />
-            <!-- Dashboard Overlay -->
-            <div class="absolute bottom-10 right-10 left-10 p-6 rounded-2xl bg-slate-950/80 backdrop-blur-xl border border-white/10 shadow-2xl hidden md:block" data-ps="src/components/home/Hero.astro:dashboard-chip">
-              <div class="flex items-center justify-between mb-4" data-ps="src/components/home/Hero.astro:ecxgf6">
-                <div class="text-xs font-bold text-white tracking-widest uppercase" data-ps="src/components/home/Hero.astro:ecxgf7">Live Scan Authentication</div>
-                <div class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-[10px] font-bold" data-ps="src/components/home/Hero.astro:ecxgf8">VERIFIED</div>
-              </div>
-              <div class="space-y-2" data-ps="src/components/home/Hero.astro:ecxgf9">
-                <div class="h-1 w-full bg-white/5 rounded-full overflow-hidden" data-ps="src/components/home/Hero.astro:ecxgfa"><div class="h-full w-[85%] bg-blue-500" data-ps="src/components/home/Hero.astro:ecxgfb"></div></div>
-                <div class="flex justify-between text-[10px] text-slate-400 uppercase font-bold" data-ps="src/components/home/Hero.astro:ecxgfc">
-                  <span data-ps="src/components/home/Hero.astro:z1i1wi">Trust Signal Score</span>
-                  <span data-ps="src/components/home/Hero.astro:z1i1wh">89.4% Confidence</span>
-                </div>
-              </div>
+      <div class="relative group flex flex-col items-center" data-ps="src/components/home/Hero.astro:ecxgfa">
+        
+        {/* iPhone 17 Pro Max Frame in Hero */}
+        <div class="relative mx-auto max-w-[320px] md:max-w-[380px] z-10" data-ps="src/components/home/Hero.astro:iphone-hero">
+          <div class="relative overflow-hidden rounded-[3rem] border-[8px] border-slate-800 shadow-2xl bg-slate-900 aspect-[9/19.5]" data-ps="src/components/home/Hero.astro:qxj7f7">
+            {/* Dynamic Island */}
+            <div class="absolute top-4 left-1/2 -translate-x-1/2 w-24 h-6 bg-black rounded-full z-30" data-ps="src/components/home/Hero.astro:qxj7f8"></div>
+            
+            {/* Screen Content */}
+            <div class="w-full h-full bg-slate-100 overflow-hidden relative" data-ps="src/components/home/Hero.astro:qxj7f9">
+              <img 
+                src="https://cdn.pagesmith.app/2372d62a/images/Screenshot-2026-03-14-at-19.14.19-768.webp" 
+                alt="TieBack Interface on iPhone 17 Pro Max" 
+                class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700 ease-out"
+                loading="eager" fetchpriority="high" data-ps="src/components/home/Hero.astro:2xpr82" />
             </div>
+          </div>
         </div>
+
+
       </div>
     </div>
   </div>

@@ -4,6 +4,7 @@ import Navigation from '@/components/Navigation.astro';
 import Footer from '@/components/Footer.astro';
 import SEOHead from '@/components/SEOHead.astro';
 
+
 export interface Props {
   title: string;
   description?: string;
@@ -18,8 +19,10 @@ const { title, description, image, type, jsonLd } = Astro.props;
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <link rel="icon" type="image/svg+xml" href="https://cdn.pagesmith.app/2372d62a/favicons/favicon-06e40dcf.svg" />
-    <link rel="apple-touch-icon" sizes="180x180" href="https://cdn.pagesmith.app/2372d62a/favicons/apple-touch-icon-06e40dcf.png" />
+    <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="fce287a7-54bf-46a1-876d-80272664caca" data-blockingmode="auto" type="text/javascript"></script>
+    <link rel="icon" type="image/svg+xml" href="https://cdn.pagesmith.app/2372d62a/images/favicon.svg" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/svg+xml" href="https://cdn.pagesmith.app/2372d62a/images/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" sizes="180x180" href="https://cdn.pagesmith.app/2372d62a/images/favicon-dark.svg" />
     <SEOHead
       title={title}
       description={description}
@@ -27,6 +30,7 @@ const { title, description, image, type, jsonLd } = Astro.props;
       type={type}
       jsonLd={jsonLd}
     />
+
     <!-- Mark JS as enabled immediately -->
     <script is:inline>document.documentElement.classList.add('js');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">

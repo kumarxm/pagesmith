@@ -12,9 +12,12 @@ const { logo = SITE.name } = Astro.props;
 <header id="navbar" class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-xl border-b border-slate-800 transition-all duration-300" data-ps="src/components/Navigation.astro:dt8k86">
   <nav class="py-4" data-ps="src/components/Navigation.astro:m59h3b">
     <div class="max-w-7xl mx-auto px-6 flex justify-between items-center" data-ps="src/components/Navigation.astro:gqvsdb">
-      <a href="/" class="flex items-center no-underline group" data-ps="src/components/Navigation.astro:kd8n5y">
-        <span class="text-xl font-semibold tracking-[-0.5px] text-white" data-ps="src/components/Navigation.astro:i2om6i">tie<span class="text-[#0080FF] italic" data-ps="src/components/Navigation.astro:i2om6i">back</span></span>
-      </a>
+      <div class="flex items-center gap-4" data-ps="src/components/Navigation.astro:logo-group">
+        <a href="/" class="flex items-center no-underline group" data-ps="src/components/Navigation.astro:kd8n5y">
+          <span class="text-xl font-semibold tracking-[-0.5px] text-white" data-ps="src/components/Navigation.astro:i2om6i">tie<span class="text-[#0080FF] italic" data-ps="src/components/Navigation.astro:i2om6i">back</span></span>
+        </a>
+
+      </div>
 
       <div class="flex items-center gap-8" data-ps="src/components/Navigation.astro:gqvsdc">
         <div class="hidden lg:flex gap-6 items-center" data-ps="src/components/Navigation.astro:gqvsdd">
@@ -26,8 +29,8 @@ const { logo = SITE.name } = Astro.props;
             </button>
             <div class="absolute left-0 top-full pt-2 hidden group-hover:block" data-ps="src/components/Navigation.astro:lxl1n1">
               <div class="bg-slate-900 border border-slate-800 rounded-lg shadow-xl py-2 w-56 flex flex-col" data-ps="src/components/Navigation.astro:lxl1n2">
-                <a href="/platform" class="px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" data-ps="src/components/Navigation.astro:7vkjpo">Overview</a>
-                <a href="/platform/security" class="px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" data-ps="src/components/Navigation.astro:7vkjpp">Security & Trust</a>
+                <a href="/platform/overview/" class="px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" data-ps="src/components/Navigation.astro:7vkjpo">Overview</a>
+                <a href="/architecture/" class="px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" data-ps="src/components/Navigation.astro:nav-architecture">Architecture & Security</a>
               </div>
             </div>
           </div>
@@ -39,12 +42,14 @@ const { logo = SITE.name } = Astro.props;
             </button>
             <div class="absolute left-0 top-full pt-2 hidden group-hover:block" data-ps="src/components/Navigation.astro:gqvsd5">
               <div class="bg-slate-900 border border-slate-800 rounded-lg shadow-xl py-2 w-64 flex flex-col" data-ps="src/components/Navigation.astro:gqvsd6">
+                <a href="/use-cases/" class="px-4 py-2 text-sm font-semibold text-white bg-slate-800/50 hover:bg-[#0080FF] hover:text-white transition-colors border-b border-slate-800 mb-1" data-ps="src/components/Navigation.astro:view-all">View All Use Cases</a>
                 <a href="/use-cases/eu-dpp/" class="px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" data-ps="src/components/Navigation.astro:new-dpp">EU DPP & Compliance</a>
-                <a href="/use-cases/circularity" class="px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" data-ps="src/components/Navigation.astro:7vkjpr">Circularity & Experience</a>
+                <a href="/use-cases/compliance-readiness/" class="px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" data-ps="src/components/Navigation.astro:nav-compliance-readiness">Compliance Readiness</a>
+                <a href="/use-cases/compliance-enforcement/" class="px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" data-ps="src/components/Navigation.astro:nav-compliance-enforcement">Compliance Enforcement</a>
                 <a href="/use-cases/authentication/" class="px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" data-ps="src/components/Navigation.astro:7vkjps">Authentication & Trust</a>
                 <a href="/use-cases/product-safety-recalls/" class="px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" data-ps="src/components/Navigation.astro:7vkjpt-recalls">Product Safety & Recalls</a>
                 <a href="/use-cases/warranty-aftercare/" class="px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" data-ps="src/components/Navigation.astro:7vkjpu-aftercare">Ownership, Warranty & Aftercare</a>
-                <a href="/use-cases/traceability" class="px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" data-ps="src/components/Navigation.astro:7vkjpt">Traceability & Safety</a>
+                <a href="/use-cases/traceability/" class="px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" data-ps="src/components/Navigation.astro:7vkjpt">Traceability & Safety</a>
                 <a href="/use-cases/product-as-a-channel/" class="px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" data-ps="src/components/Navigation.astro:7vkjpu-channel">Product as a Channel</a>
                 <a href="/use-cases/resale-circular-economy/" class="px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" data-ps="src/components/Navigation.astro:7vkjpv-resale">Resale & Circular Economy</a>
                 <a href="/use-cases/suppliers-upstream-manufacturers/" class="px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" data-ps="src/components/Navigation.astro:new-suppliers">Suppliers & Manufacturers</a>
@@ -69,12 +74,11 @@ const { logo = SITE.name } = Astro.props;
           </div>
 
           <a href="/pricing" class="text-slate-300 text-sm font-medium no-underline hover:text-white transition-colors py-2" data-ps="src/components/Navigation.astro:7vkjqk">Pricing</a>
-          <a href="/faq" class="text-slate-300 text-sm font-medium no-underline hover:text-white transition-colors py-2" data-ps="src/components/Navigation.astro:nav-faq">FAQ</a>
+          <a href="/demo" class="text-slate-300 text-sm font-medium no-underline hover:text-white transition-colors py-2" data-ps="src/components/Navigation.astro:nav-demo">Demo</a>
         </div>
 
         <div class="hidden lg:flex items-center gap-4" data-ps="src/components/Navigation.astro:gqvsda">
-          <a href="/docs" class="text-slate-300 text-sm font-medium no-underline hover:text-white transition-colors" data-ps="src/components/Navigation.astro:7vkjql">Docs</a>
-          <a href="/signin" class="px-4 py-2 text-sm rounded-lg border border-slate-700 text-white font-medium hover:bg-slate-800 transition-all" data-ps="src/components/Navigation.astro:7vkjqm">Sign In</a>
+          <a href="https://tieback.io/docs" class="text-slate-300 text-sm font-medium no-underline hover:text-white transition-colors" data-ps="src/components/Navigation.astro:7vkjql">Docs</a>
           <a href="/request-access" class="px-4 py-2 text-sm rounded-lg bg-[#0080FF] text-white font-medium hover:bg-[#0070E0] transition-all" data-ps="src/components/Navigation.astro:7vkjqn">Request Access</a>
         </div>
 
@@ -106,18 +110,20 @@ const { logo = SITE.name } = Astro.props;
     <nav class="flex flex-col py-6 px-6 gap-4" data-ps="src/components/Navigation.astro:m59h36">
       <div class="flex flex-col gap-2 border-b border-slate-800 pb-4" data-ps="src/components/Navigation.astro:gqvsdb">
         <span class="text-xs font-bold text-slate-400 uppercase tracking-wider" data-ps="src/components/Navigation.astro:7xpc9r">Platform</span>
-        <a href="/platform" class="text-slate-300 font-medium py-1 no-underline hover:text-white transition-colors" data-ps="src/components/Navigation.astro:7vkjqo">Overview</a>
-        <a href="/platform/security" class="text-slate-300 font-medium py-1 no-underline hover:text-white transition-colors" data-ps="src/components/Navigation.astro:7vkjqp">Security & Architecture</a>
+        <a href="/platform/overview/" class="text-slate-300 font-medium py-1 no-underline hover:text-white transition-colors" data-ps="src/components/Navigation.astro:7vkjqo">Overview</a>
+        <a href="/architecture/" class="text-slate-300 font-medium py-1 no-underline hover:text-white transition-colors" data-ps="src/components/Navigation.astro:nav-architecture-mob">Architecture & Security</a>
       </div>
       
       <div class="flex flex-col gap-2 border-b border-slate-800 pb-4" data-ps="src/components/Navigation.astro:gqvsdc">
         <span class="text-xs font-bold text-slate-400 uppercase tracking-wider" data-ps="src/components/Navigation.astro:7xpc9q">Use Cases</span>
+        <a href="/use-cases/" class="text-white font-bold py-1 no-underline hover:text-[#0080FF] transition-colors" data-ps="src/components/Navigation.astro:view-all-mob">View All Use Cases</a>
         <a href="/use-cases/eu-dpp/" class="text-slate-300 font-medium py-1 no-underline hover:text-white transition-colors" data-ps="src/components/Navigation.astro:new-dpp-mob">EU DPP & Compliance</a>
-        <a href="/use-cases/circularity" class="text-slate-300 font-medium py-1 no-underline hover:text-white transition-colors" data-ps="src/components/Navigation.astro:7vkjrc">Circularity & Experience</a>
+        <a href="/use-cases/compliance-readiness/" class="text-slate-300 font-medium py-1 no-underline hover:text-white transition-colors" data-ps="src/components/Navigation.astro:nav-compliance-readiness-mob">Compliance Readiness</a>
+        <a href="/use-cases/compliance-enforcement/" class="text-slate-300 font-medium py-1 no-underline hover:text-white transition-colors" data-ps="src/components/Navigation.astro:nav-compliance-enforcement-mob">Compliance Enforcement</a>
         <a href="/use-cases/authentication/" class="text-slate-300 font-medium py-1 no-underline hover:text-white transition-colors" data-ps="src/components/Navigation.astro:7vkjrd">Authentication & Trust</a>
         <a href="/use-cases/product-safety-recalls/" class="text-slate-300 font-medium py-1 no-underline hover:text-white transition-colors" data-ps="src/components/Navigation.astro:7vkjrd-recalls-mobile">Product Safety & Recalls</a>
         <a href="/use-cases/warranty-aftercare/" class="text-slate-300 font-medium py-1 no-underline hover:text-white transition-colors" data-ps="src/components/Navigation.astro:7vkjru-aftercare-mobile">Ownership, Warranty & Aftercare</a>
-        <a href="/use-cases/traceability" class="text-slate-300 font-medium py-1 no-underline hover:text-white transition-colors" data-ps="src/components/Navigation.astro:7vkjre">Traceability & Safety</a>
+        <a href="/use-cases/traceability/" class="text-slate-300 font-medium py-1 no-underline hover:text-white transition-colors" data-ps="src/components/Navigation.astro:7vkjre">Traceability & Safety</a>
         <a href="/use-cases/product-as-a-channel/" class="text-slate-300 font-medium py-1 no-underline hover:text-white transition-colors" data-ps="src/components/Navigation.astro:7vkjre-channel-mobile">Product as a Channel</a>
         <a href="/use-cases/resale-circular-economy/" class="text-slate-300 font-medium py-1 no-underline hover:text-white transition-colors" data-ps="src/components/Navigation.astro:7vkjrf-resale-mobile">Resale & Circular Economy</a>
         <a href="/use-cases/suppliers-upstream-manufacturers/" class="text-slate-300 font-medium py-1 no-underline hover:text-white transition-colors" data-ps="src/components/Navigation.astro:new-suppliers-mob">Suppliers & Manufacturers</a>
@@ -133,11 +139,10 @@ const { logo = SITE.name } = Astro.props;
       </div>
 
       <a href="/pricing" class="text-slate-300 font-medium py-2 no-underline hover:text-white transition-colors" data-ps="src/components/Navigation.astro:7vkjrk">Pricing</a>
-      <a href="/faq" class="text-slate-300 font-medium py-2 no-underline hover:text-white transition-colors" data-ps="src/components/Navigation.astro:nav-faq-mob">FAQ</a>
-      <a href="/docs" class="text-slate-300 font-medium py-2 no-underline hover:text-white transition-colors" data-ps="src/components/Navigation.astro:7vkjs6">Docs</a>
+      <a href="/demo" class="text-slate-300 font-medium py-2 no-underline hover:text-white transition-colors" data-ps="src/components/Navigation.astro:nav-demo-mob">Demo</a>
+      <a href="https://tieback.io/docs" class="text-slate-300 font-medium py-2 no-underline hover:text-white transition-colors" data-ps="src/components/Navigation.astro:7vkjs6">Docs</a>
       
       <div class="flex flex-col gap-3 pt-4" data-ps="src/components/Navigation.astro:gqvsde">
-        <a href="/signin" class="w-full text-center px-5 py-3 rounded-lg border border-slate-700 text-white font-semibold no-underline hover:bg-slate-800 transition-colors" data-ps="src/components/Navigation.astro:7vkjs7">Sign In</a>
         <a href="/request-access" class="w-full text-center px-5 py-3 rounded-lg bg-[#0080FF] text-white font-semibold no-underline hover:bg-[#0070E0] transition-colors" data-ps="src/components/Navigation.astro:7vkjs8">Request Access</a>
       </div>
     </nav>

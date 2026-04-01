@@ -139,7 +139,7 @@ if (schemaType === 'Recipe' && schemaData) {
     <Navigation />
 
     <article
-      class="container mx-auto max-w-3xl px-4 pb-12"
+      class="container mx-auto max-w-7xl px-4 pb-12"
       style="padding-top: var(--nav-height);"
       data-mdx-file={mdxFilePath}
       data-mdx-type="blog"
@@ -150,8 +150,10 @@ if (schemaType === 'Recipe' && schemaData) {
             Featured
           </span>
         )}
-        <h1 class="mb-4 text-4xl md:text-5xl font-bold" data-ps="src/layouts/BlogLayout.astro:sihpnr">{frontmatter.title}</h1>
-        <div class="flex flex-wrap items-center gap-4 text-sm" style="color: var(--text-muted);" data-ps="src/layouts/BlogLayout.astro:o33ul8">
+        <h1 class="mb-6 text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight" data-ps="src/layouts/BlogLayout.astro:sihpnr" style="color: var(--text);">
+          {frontmatter.title}
+        </h1>
+        <div class="flex flex-wrap items-center gap-4 text-sm font-medium" style="color: var(--text-muted);" data-ps="src/layouts/BlogLayout.astro:o33ul8">
           {frontmatter.pubDate && (
             <time datetime={frontmatter.pubDate.toISOString()}>
               {frontmatter.pubDate.toLocaleDateString('en-US', {
@@ -206,14 +208,14 @@ if (schemaType === 'Recipe' && schemaData) {
 
       {showToc && <TableOfContents headings={headings} />}
 
-      <div class="prose prose-lg max-w-none" data-ps="src/layouts/BlogLayout.astro:o33ul6">
+      <div class="prose prose-base md:prose-lg max-w-none prose-headings:text-white prose-p:text-slate-400 prose-a:text-blue-500 prose-strong:text-white font-sans" data-ps="src/layouts/BlogLayout.astro:o33ul6">
         <slot />
       </div>
 
       {frontmatter.tags && frontmatter.tags.length > 0 && (
         <footer class="mt-12 pt-8" style="border-top: 1px solid var(--border);" data-ps="src/layouts/BlogLayout.astro:fydg89">
           <div class="flex flex-wrap gap-2" data-ps="src/layouts/BlogLayout.astro:o33ul5">
-            {frontmatter.tags.map((tag) => (
+            {frontmatter.tags.map((tag, __psIdx) => (
               <span class="rounded-md px-3 py-1 text-sm" style="background: var(--surface); color: var(--text-muted);" data-ps={`src/layouts/BlogLayout.astro:dfgz5m-${__psIdx}`}>
                 #{tag}
               </span>

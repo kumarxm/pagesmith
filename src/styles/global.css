@@ -2,6 +2,7 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
+  --font-sans: 'Inter', 'Inter Variable', system-ui, -apple-system, sans-serif;
   --color-blue-50: #f0f7ff;
   --color-blue-100: #e0f0ff;
   --color-blue-200: #b3d9ff;
